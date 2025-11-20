@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: carelife_raw  # This matches the first argument in {{ source() }}
+    database: carelife_raw # The actual database name in Snowflake
+    schema: raw          # The actual schema name in Snowflake (where 'patients' lives)
+    tables:
+    - name: patients # Name of your SQL model file without the .sql extension
+      config:
+        schema: raw
+        materialized: view
+    - name: encounters # Name of your SQL model file without the .sql extension
+      config:
+        schema: raw
+        materialized: view
+    - name: diagnoses # Name of your SQL model file without the .sql extension
+      config:
+        schema: raw
+        materialized: view
+    - name: prescriptions # Name of your SQL model file without the .sql extension
+      config:
+        schema: raw
+        materialized: view
+    - name: hospitals # Name of your SQL model file without the .sql extension
+      config:
+        schema: raw
+        materialized: view
+    - name: providers # Name of your SQL model file without the .sql extension
+      config:
+        schema: raw
+        materialized: view
