@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: carelife
+    database: carelife_raw
+    schema: raw
+    
+    # Define the column used for freshness checks
+    loaded_at_field: patient_id 
+
+    # Apply the default freshness checks to all tables in this source
+    freshness:
+      warn_after:
+        count: 12
+        period: hour
+      error_after:
+        count: 24
+        period: hour
+
+    tables:
+      - name: patients
+        # This table inherits the default freshness settings defined above.
+
+      - name: encounters
+        # This table also inherits the default freshness settings.
+        # If needed, you could override the settings here with different values.
+      - name: providers
+      - name: prescriptions
+      - name: disnoses
+      - name: hospitals
